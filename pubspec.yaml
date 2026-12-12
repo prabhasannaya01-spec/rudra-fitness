@@ -1,0 +1,16 @@
+name: rudra_fitness
+description: Rudra Fitness
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_foreground_task: ^9.1.0
+  pedometer: ^4.0.2
+  permission_handler: ^11.3.1
+  shared_preferences: ^2.3.2
+  google_fonts: ^6.2.1
+flutter:
+  uses-material-design: true
