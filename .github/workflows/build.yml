@@ -1,0 +1,30 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build
+        run: |
+          flutter create --org com.rudra --project-name rudra_fitness --platforms=android app
+          cp pubspec.yaml app/pubspec.yaml
+          cp main.dart step_service.dart app/lib/
+          cp AndroidManifest.xml app/android/app/src/main/AndroidManifest.xml
+          cd app && flutter pub get && flutter build apk --release
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          files: app/build/app/outputs/flutter-apk/app-release.apk
